@@ -46,6 +46,9 @@ pub struct Bench {
     /// This assumes a `<day>_<padded number>` directory structure containing
     /// the inputs.
     inputs: PathBuf,
+
+    #[clap(short, long)]
+    no_shell: bool,
 }
 
 impl Bench {
@@ -152,6 +155,10 @@ impl Bench {
             "--export-csv",
             "benches_raw.csv",
         ]);
+
+        if self.no_shell {
+            cmd.arg("-N");
+        }
 
         println!("  Benchmarking the following projects:");
         for (name, _) in candidates.iter() {
