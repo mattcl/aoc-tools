@@ -5,7 +5,6 @@ use url::Url;
 mod check_config;
 mod ci;
 mod criterion_summary;
-mod graph;
 mod publish_benches;
 mod python_summary;
 mod unify_benches;
@@ -59,7 +58,6 @@ pub enum Commands {
     CheckConfig(check_config::CheckConfig),
     Ci(ci::Ci),
     CriterionSummary(criterion_summary::CriterionSummary),
-    Graph(graph::Graph),
     PublishBenches(publish_benches::PublishBenches),
     PythonSummary(python_summary::PythonSummary),
     UnifyBenches(unify_benches::UnifyBenches),
@@ -72,7 +70,6 @@ impl Commands {
             Self::CheckConfig(cmd) => cmd.run(),
             Self::Ci(cmd) => cmd.run(),
             Self::CriterionSummary(cmd) => cmd.run(),
-            Self::Graph(cmd) => cmd.run(),
             Self::PublishBenches(cmd) => cmd.run(),
             Self::PythonSummary(cmd) => cmd.run(),
             Self::UnifyBenches(cmd) => cmd.run(),
